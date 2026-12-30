@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas &amp; Ludmilla — 1 ano e 6 meses</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Vibrant "vermelho vivo" palette & typography */
+    :root {
+      --red-vivid: #e60026;
+      --red-bright: #ff1e42;
+      --red-deep: #b8001f;
+      --red-ink: #6d0012;
+      --cream: #fff8f6;
+      --gold-soft: #fde68a;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background: linear-gradient(145deg, #ff1e42 0%, #e60026 48%, #b8001f 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-script-romantic {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Smooth vertical marquee for desktop side doodle strip */
+    @keyframes scrollVertical {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .doodle-vertical {
+      animation: scrollVertical 38s linear infinite;
+    }
+
+    .doodle-vertical:hover {
+      animation-play-state: paused;
+    }
+
+    /* Smooth horizontal marquee for mobile doodle strip */
+    @keyframes scrollHorizontal {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .doodle-horizontal {
+      animation: scrollHorizontal 32s linear infinite;
+    }
+
+    .doodle-horizontal:hover,
+    .doodle-horizontal:active {
+      animation-play-state: paused;
+    }
+
+    /* Ambient floating hearts */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.25;
+      }
+      85% {
+        opacity: 0.18;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.15) rotate(16deg);
+        opacity: 0;
+      }
+    }
+
+    .ambient-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+    }
+
+    /* Heart burst animation */
+    @keyframes heartBurst {
+      0% {
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: heartBurst 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Cards */
+    .glass-card {
+      background: rgba(255, 248, 246, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 248, 246, 0.32);
+    }
+
+    .letter-card {
+      background: #fff8f6;
+      color: #4a0d16;
+      box-shadow: 0 24px 60px rgba(74, 0, 14, 0.35);
+    }
+
+    .doodle-card {
+      background: #fff8f6;
+      color: #e60026;
+      border: 2px dashed rgba(230, 0, 38, 0.28);
+      box-shadow: 0 10px 24px rgba(109, 0, 18, 0.18);
+    }
+
+    /* Wrong passcode shake animation */
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      15%, 45%, 75% { transform: translateX(-10px); }
+      30%, 60%, 90% { transform: translateX(10px); }
+    }
+
+    .shake-error {
+      animation: lockShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Lock screen transition */
+    #lock-screen {
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* PIN inputs */
+    .pin-box {
+      width: 3.5rem;
+      height: 4rem;
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      border-radius: 1rem;
+      background: rgba(255, 248, 246, 0.16);
+      border: 2px solid rgba(255, 248, 246, 0.48);
+      color: #fff8f6;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .pin-box:focus {
+      background: rgba(255, 248, 246, 0.28);
+      border-color: #fde68a;
+      box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.25);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 400px) {
+      .pin-box {
+        width: 3rem;
+        height: 3.5rem;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-[#fde68a] selection:text-[#6d0012] overflow-hidden">
+
+  <!-- Full-Screen Lock Screen (Passcode: 2408) -->
+  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background: linear-gradient(145deg, #ff1e42 0%, #e60026 48%, #a3001b 100%);">
+    <div id="lock-card" class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9 text-center shadow-2xl border border-[#fff8f6]/35">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#fff8f6]/15 border border-[#fff8f6]/30 flex items-center justify-center text-3xl shadow-inner">
+        🔒
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.22em] text-[#fde68a] font-semibold">Surpresa para Ludmilla</p>
+      <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-[#fff8f6] mt-1">
+        Digite a senha
+      </h2>
+      <p class="text-sm text-[#ffe5e8] mt-2">
+        Coloque os 4 números especiais para abrir seu presente ❤️
+      </p>
+
+      <form id="lock-form" class="mt-7" autocomplete="off">
+        <div class="flex items-center justify-center gap-3">
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 1" required />
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 2" required />
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 3" required />
+          <input type="password" inputmode="numeric" maxlength="1" class="pin-box" aria-label="Dígito 4" required />
+        </div>
+
+        <p id="lock-error" class="min-h-[1.5rem] text-sm font-semibold text-[#fde68a] mt-4"></p>
+
+        <button
+          type="submit"
+          class="mt-3 w-full py-3.5 rounded-full bg-[#fff8f6] text-[#e60026] font-bold text-base shadow-lg hover:bg-[#fde68a] hover:text-[#6d0012] active:scale-95 transition-all cursor-pointer"
+        >
+          Abrir presente ❤️
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-[#fff8f6]/20 text-left space-y-2 text-xs sm:text-sm text-[#ffe5e8]">
+        <p><span class="font-semibold text-[#fde68a]">Dica 1:</span> o dia que eu te dei o buquê</p>
+        <p><span class="font-semibold text-[#fde68a]">Dica 2:</span> seu dia amor</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Hearts -->
+  <div id="ambient-hearts-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Main Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+
+    <!-- Header & Live Relationship Counter -->
+    <header class="text-center mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-medium tracking-wide uppercase mb-4 shadow-lg text-[#fff8f6]">
+        <span>✨</span>
+        <span>Desde 30 de Junho de 2025</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-serif-romantic text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#fff8f6] drop-shadow-md">
+        Lucas &amp; Ludmilla
+      </h1>
+      <p class="font-script-romantic mt-2 text-2xl sm:text-3xl text-[#fde68a] drop-shadow-sm">
+        1 ano e 6 meses de amor e muita fé ✨
+      </p>
+
+      <section aria-label="Contador de tempo juntos" class="mt-8 max-w-4xl mx-auto">
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+          <div class="glass-card rounded-2xl p-3 sm:p-4 text-center shadow-lg">
+            <div id="count-years" class="text-2xl sm:text-3xl font-bold text-white tabular-nums">1</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-[#ffe5e8] mt-1">Anos</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 text-center shadow-lg">
+            <div id="count-months" class="text-2xl sm:text-3xl font-bold text-white tabular-nums">6</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-[#ffe5e8] mt-1">Meses</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 text-center shadow-lg">
+            <div id="count-days" class="text-2xl sm:text-3xl font-bold text-white tabular-nums">0</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-[#ffe5e8] mt-1">Dias</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 text-center shadow-lg">
+            <div id="count-hours" class="text-2xl sm:text-3xl font-bold text-white tabular-nums">00</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-[#ffe5e8] mt-1">Horas</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 text-center shadow-lg">
+            <div id="count-minutes" class="text-2xl sm:text-3xl font-bold text-white tabular-nums">00</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-[#ffe5e8] mt-1">Min</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3 sm:p-4 text-center shadow-lg">
+            <div id="count-seconds" class="text-2xl sm:text-3xl font-bold text-white tabular-nums">00</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-wider text-[#ffe5e8] mt-1">Seg</div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- Declaration + Side Gliding Doodle Strip (Never Overlapping) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Center Card: Exact Declaration -->
+      <article class="lg:col-span-8 letter-card rounded-3xl p-6 sm:p-10 md:p-12 border border-[#fde68a]/50">
+        <div class="flex items-center justify-between border-b border-[#e60026]/15 pb-5 mb-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] font-semibold text-[#e60026]">Para minha princesa</p>
+            <h2 class="font-serif-romantic text-2xl sm:text-3xl font-bold text-[#6d0012] mt-1">
+              Nossa Declaração
+            </h2>
+          </div>
+          <svg class="w-10 h-10 text-[#e60026] shrink-0" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 54s-20-12.6-24-25.2C5.2 19.6 12.2 11 21 11c5.2 0 9.4 2.8 11 6.8C33.6 13.8 37.8 11 43 11c8.8 0 15.8 8.6 13 17.8C52 41.4 32 54 32 54z" fill="#ff1e42" fill-opacity="0.14"/>
+          </svg>
+        </div>
+
+        <div class="space-y-5 text-base sm:text-lg leading-relaxed text-[#4a0d16]">
+          <p>
+            Oi minha princesa,hoje completamos 1 ano e 6 meses de amor e muita fé kkk,eu sei que nesse tempo com você,eu aprendi a respeitar,amar em voz alta,ouvir e entender.
+          </p>
+          <p>
+            Eu quero que você saiba que eu tenho muito orgulho de você minha pequena e sempre vou ter,se todo mundo ficar contra você,eu estou contra todo mundo amor.
+          </p>
+          <p>
+            Lembro dos nossos momentos e imagino a gente é muito louco quando a gente se pintou com a maquiagem e foi uma luta pra tirar ou quando a gente brincou de lutinha com a meia aqui em casa e vc surtou de medo kkkk.
+          </p>
+          <p>
+            Eu agradeço a Deus por ter te colocado na minha vida no momento que eu mais precisei e vc me ajudou muito foi literalmente meu refugio.
+          </p>
+          <p>
+            Quero que você lembre que você nunca está sozinha pq eu estou com você todos os momentos,mesmo não sendo em corpo,sempre tem uma roupa minha ou presente com você.
+          </p>
+          <p>
+            Eu sou seu príncipe e por toda a nossa vida vou ser e até o dia que nós nos casarmos eu vou te chamar de namorada pq dps vc vai ser minha esposa e a mãe dos meus filhos.<br />
+            <span class="font-bold text-[#e60026]">Eu te amo muito amor!!!</span>
+          </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#e60026]/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p class="font-script-romantic text-2xl sm:text-3xl text-[#e60026]">
+            Com carinho Lucas silva
+          </p>
+          <button
+            id="love-burst-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#ff1e42] to-[#b8001f] text-[#fff8f6] font-bold text-sm sm:text-base shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+          >
+            Clique aqui, amor ❤️
+          </button>
+        </div>
+      </article>
+
+      <!-- Side Filmstrip ('canto'): Hand-Drawn Romantic SVG Doodles + Optional Photo Upload -->
+      <aside class="lg:col-span-4 w-full" aria-label="Desenhos românticos e fotos">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-2xl border border-[#fff8f6]/30">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-serif-romantic text-lg font-bold text-[#fff8f6]">Nosso Cantinho</h3>
+              <p id="strip-hint" class="text-[11px] text-[#ffe5e8]">Desenhos românticos à mão ✨</p>
+            </div>
+            <label
+              for="optional-photo-upload"
+              class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#fff8f6] text-[#e60026] text-xs font-bold shadow hover:bg-[#fde68a] hover:text-[#6d0012] active:scale-95 transition cursor-pointer"
+            >
+              <span>+ Adicionar Fotos</span>
+            </label>
+            <input id="optional-photo-upload" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <div class="hidden lg:block relative h-[600px] overflow-hidden rounded-2xl">
+            <div id="desktop-doodle-strip" class="doodle-vertical flex flex-col gap-4"></div>
+          </div>
+
+          <div class="lg:hidden relative overflow-hidden rounded-2xl py-1">
+            <div id="mobile-doodle-strip" class="doodle-horizontal flex flex-row gap-3 w-max"></div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    /**
+     * Passcode Gate (2408)
+     */
+    const CORRECT_PASSCODE = '2408';
+    const lockScreen = document.getElementById('lock-screen');
+    const lockCard = document.getElementById('lock-card');
+    const lockForm = document.getElementById('lock-form');
+    const lockError = document.getElementById('lock-error');
+    const pinInputs = Array.from(document.querySelectorAll('.pin-box'));
+
+    function triggerCelebrationBurst(originX, originY, count = 34) {
+      const symbols = ['❤️', '🤍', '💖', '🌹', '✨', '💕'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.fontSize = `${16 + Math.random() * 20}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const distance = 90 + Math.random() * 240;
+        el.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * distance - 95}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1750);
+      }
+    }
+
+    function attemptUnlock() {
+      const entered = pinInputs.map((inp) => inp.value.trim()).join('');
+      if (entered === CORRECT_PASSCODE) {
+        lockError.textContent = 'Bem-vinda, meu amor! ❤️';
+        lockScreen.classList.add('unlocked');
+        document.body.classList.remove('overflow-hidden');
+        triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 42);
+      } else {
+        lockError.textContent = 'Quase lá, amor! Tenta de novo ❤️';
+        lockCard.classList.remove('shake-error');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake-error');
+        pinInputs.forEach((inp) => (inp.value = ''));
+        pinInputs[0].focus();
+      }
+    }
+
+    pinInputs.forEach((input, idx) => {
+      input.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 1);
+        lockError.textContent = '';
+        if (e.target.value && idx < pinInputs.length - 1) {
+          pinInputs[idx + 1].focus();
+        }
+        if (pinInputs.every((inp) => inp.value.length === 1)) {
+          attemptUnlock();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+          pinInputs[idx - 1].focus();
+        }
+      });
+    });
+
+    lockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      attemptUnlock();
+    });
+
+    /**
+     * Live Relationship Counter (since 2025-06-30T00:00:00)
+     */
+    const startDate = new Date('2025-06-30T00:00:00');
+
+    function updateCounter() {
+      const now = new Date();
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const diffMs = Math.max(0, now - startDate);
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+      const seconds = Math.floor((diffMs / 1000) % 60);
+
+      document.getElementById('count-years').textContent = Math.max(0, years);
+      document.getElementById('count-months').textContent = Math.max(0, months);
+      document.getElementById('count-days').textContent = Math.max(0, days);
+      document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    /**
+     * Ambient Hearts & Celebratory Button
+     */
+    function createAmbientHearts() {
+      const container = document.getElementById('ambient-hearts-container');
+      const heartSymbols = ['❤️', '🤍', '💕', '✨'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'ambient-heart';
+        el.textContent = heartSymbols[i % heartSymbols.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.fontSize = `${14 + Math.random() * 16}px`;
+        el.style.animationDuration = `${13 + Math.random() * 12}s`;
+        el.style.animationDelay = `${Math.random() * 12}s`;
+        container.appendChild(el);
+      }
+    }
+    createAmbientHearts();
+
+    const loveBurstBtn = document.getElementById('love-burst-btn');
+    loveBurstBtn.addEventListener('click', () => {
+      const rect = loveBurstBtn.getBoundingClientRect();
+      triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);
+    });
+
+    /**
+     * Hand-Drawn Romantic SVG Doodles + Optional Photo Upload
+     */
+    const handDrawnDoodles = [
+      {
+        caption: 'Amor em voz alta',
+        sub: '30/06/2025',
+        svg: `<svg viewBox="0 0 180 120" class="w-full h-28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M52 68c-22-16-24-38-6-45 11-4 20 5 22 12 4-7 13-16 24-12 18 7 16 29-6 45-10 7-17 12-17 12s-7-5-17-12z" stroke="#e60026" stroke-width="2.6" fill="#ff1e42" fill-opacity="0.14"/>
+                <path d="M108 58c-14-10-16-25-4-29 7-3 13 3 15 8 2-5 8-11 15-8 12 4 10 19-4 29-6 4-11 8-11 8s-5-4-11-8z" stroke="#2b0b10" stroke-width="2" fill="#e60026" fill-opacity="0.08"/>
+                <path d="M138 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" stroke="#e60026" stroke-width="1.6"/>
+              </svg>`
+      },
+      {
+        caption: 'Meu refúgio',
+        sub: 'amor & fé',
+        svg: `<svg viewBox="0 0 180 120" class="w-full h-28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M90 100V46" stroke="#2b0b10" stroke-width="2.2"/>
+                <path d="M90 48c-18 0-24-14-14-24 6-6 14-4 14 4 0-8 8-10 14-4 10 10 4 24-14 24z" stroke="#e60026" stroke-width="2.5" fill="#ff1e42" fill-opacity="0.18"/>
+                <path d="M36 42l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" stroke="#e60026" stroke-width="1.6"/>
+              </svg>`
+      },
+      {
+        caption: 'Para sempre nós',
+        sub: 'infinito',
+        svg: `<svg viewBox="0 0 180 120" class="w-full h-28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M90 60c-14-20-44-24-48 0s34 20 48 0zm0 0c14-20 44-24 48 0s-34 20-48 0z" stroke="#e60026" stroke-width="3"/>
+                <path d="M40 94l100-68" stroke="#2b0b10" stroke-width="1.8" stroke-dasharray="4 4"/>
+              </svg>`
+      },
+      {
+        caption: 'Príncipe & Princesa',
+        sub: 'pra toda vida',
+        svg: `<svg viewBox="0 0 180 120" class="w-full h-28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M48 76l-6-32 24 18 24-28 24 28 24-18-6 32H48z" stroke="#e60026" stroke-width="2.4" fill="#fde68a" fill-opacity="0.4"/>
+                <path d="M52 84h76" stroke="#2b0b10" stroke-width="2.4"/>
+              </svg>`
+      },
+      {
+        caption: 'Brilho do seu sorriso',
+        sub: 'minha pequena',
+        svg: `<svg viewBox="0 0 180 120" class="w-full h-28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M90 20l6 22 22 6-22 6-6 22-6-22-22-6 22-6z" stroke="#e60026" stroke-width="2.4" fill="#fde68a" fill-opacity="0.35"/>
+                <path d="M42 74l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" stroke="#2b0b10" stroke-width="1.8"/>
+                <path d="M138 72l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z" stroke="#e60026" stroke-width="1.8"/>
+              </svg>`
+      },
+      {
+        caption: 'Só nós dois',
+        sub: 'te amo muito',
+        svg: `<svg viewBox="0 0 180 120" class="w-full h-28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M26 76c26-34 52 24 78-10 14-18 30-16 48 6" stroke="#2b0b10" stroke-width="2" stroke-dasharray="3 4"/>
+                <path d="M90 88s-18-11-21-22c-2-8 4-15 12-15 4 0 8 2 9 6 1-4 5-6 9-6 8 0 14 7 12 15-3 11-21 22-21 22z" stroke="#e60026" stroke-width="2.5" fill="#ff1e42" fill-opacity="0.16"/>
+              </svg>`
+      }
+    ];
+
+    let uploadedPhotos = [];
+
+    function buildStripItems() {
+      const items = [];
+      handDrawnDoodles.forEach((d, idx) => {
+        items.push({ type: 'doodle', ...d });
+        if (uploadedPhotos[idx]) {
+          items.push({ type: 'photo', src: uploadedPhotos[idx], caption: `Nossa foto ${idx + 1}` });
+        }
+      });
+      if (uploadedPhotos.length > handDrawnDoodles.length) {
+        uploadedPhotos.slice(handDrawnDoodles.length).forEach((src, i) => {
+          items.push({ type: 'photo', src, caption: `Nossa foto ${handDrawnDoodles.length + i + 1}` });
+        });
+      }
+      return items;
+    }
+
+    function createStripCard(item, isMobile) {
+      const card = document.createElement('div');
+      card.className = isMobile
+        ? 'doodle-card rounded-2xl p-3 w-48 shrink-0 flex flex-col justify-between'
+        : 'doodle-card rounded-2xl p-4 w-full flex flex-col justify-between';
+
+      if (item.type === 'photo') {
+        card.innerHTML = `
+          <div class="overflow-hidden rounded-xl bg-[#ffe5e8] aspect-[4/5]">
+            <img src="${item.src}" alt="${item.caption}" class="w-full h-full object-cover" />
+          </div>
+          <p class="font-script-romantic text-lg text-[#e60026] text-center mt-2">${item.caption}</p>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="flex items-center justify-center py-1">${item.svg}</div>
+          <div class="text-center border-t border-[#e60026]/15 pt-2 mt-1">
+            <p class="font-script-romantic text-xl text-[#e60026] leading-tight">${item.caption}</p>
+            <p class="text-[10px] uppercase tracking-widest text-[#6d0012]/70 mt-0.5">${item.sub}</p>
+          </div>
+        `;
+      }
+      return card;
+    }
+
+    function renderStrips() {
+      const desktop = document.getElementById('desktop-doodle-strip');
+      const mobile = document.getElementById('mobile-doodle-strip');
+      desktop.innerHTML = '';
+      mobile.innerHTML = '';
+
+      const baseItems = buildStripItems();
+      const looped = [...baseItems, ...baseItems];
+
+      looped.forEach((item) => {
+        desktop.appendChild(createStripCard(item, false));
+        mobile.appendChild(createStripCard(item, true));
+      });
+    }
+
+    renderStrips();
+
+    document.getElementById('optional-photo-upload').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files).slice(0, 10);
+      if (!files.length) return;
+
+      uploadedPhotos = [];
+      let loaded = 0;
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          uploadedPhotos[idx] = ev.target.result;
+          loaded++;
+          if (loaded === files.length) {
+            renderStrips();
+            document.getElementById('strip-hint').textContent =
+              `${files.length} foto(s) misturada(s) com os desenhos ❤️`;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
